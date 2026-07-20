@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة جمهورية نايترون الكبرى - FiveM</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        
+        body { 
+            background-color: #05070c; 
+            background-image: linear-gradient(rgba(11, 15, 25, 0.9), rgba(11, 15, 25, 0.95)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            margin: 0; padding: 20px; color: #f8fafc; display: flex; justify-content: center; align-items: flex-start; gap: 20px; flex-wrap: wrap; 
+        }
+
+        .republic-banner { width: 100%; text-align: center; background: rgba(15, 23, 42, 0.9); padding: 15px; border-radius: 15px; border: 2px solid #ef4444; margin-bottom: 10px; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3); }
+        .republic-banner h1 { margin: 0; color: #ffffff; font-size: 26px; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        
+        .discord-btn { display: inline-block; background: #5865F2; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 12px; margin-top: 8px; border: 1px solid #404eed; transition: 0.3s; }
+        .discord-btn:hover { background: #404eed; transform: scale(1.05); }
+
+        .main-container { max-width: 650px; width: 100%; background: rgba(30, 41, 59, 0.95); padding: 20px; border-radius: 20px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); border: 1px solid #475569; backdrop-filter: blur(8px); }
+        h2 { text-align: center; color: #38bdf8; margin: 0 0 5px 0; font-size: 20px; }
+        .subtitle { text-align: center; color: #94a3b8; font-size: 11px; margin-bottom: 15px; }
+        
+        /* التابات */
+        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 15px; background: #0f172a; padding: 5px; border-radius: 12px; }
+        .tab-btn { padding: 8px 2px; border: none; background: transparent; color: #94a3b8; font-size: 11px; font-weight: bold; border-radius: 8px; cursor: pointer; text-align: center; }
+        .tab-btn.active { background: #ef4444; color: white; }
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+        
+        .custom-form { background: #0f172a; padding: 12px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 10px; }
+        .custom-input { width: 100%; padding: 8px; margin-bottom: 6px; background: #1e293b; border: 1px solid #475569; color: white; border-radius: 6px; font-size: 12px; }
+        .btn-action { width: 100%; padding: 8px; background: #38bdf8; color: #0f172a; border: none; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        
+        .grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .file-list-title { margin-top: 10px; color: #f1f5f9; font-size: 13px; border-bottom: 2px solid #334155; padding-bottom: 4px; font-weight: bold; }
+        .item-card { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; margin-bottom: 5px; font-size: 12px; }
+        .btn-delete { background: #ef4444; color: white; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
+
+        /* الراديو المشفر */
+        .fivem-radio-wrapper { width: 320px; background: #1c1f26; border: 4px solid #2d323f; border-radius: 25px; padding: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border-top: 10px solid #11141a; }
+        .radio-hud-screen { background: #0ff25c; color: #04260f; font-family: monospace; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 12px; border: 2px solid #14532d; margin-bottom: 10px; }
+        .radio-chat-box { height: 140px; background: #0f131a; border: 1px solid #2d323f; border-radius: 8px; padding: 6px; overflow-y: auto; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+        .radio-msg { padding: 4px 6px; border-radius: 6px; font-size: 11px; line-height: 1.4; border-right: 3px solid #38bdf8; background: #1c2331; }
+        .radio-msg.police { border-right-color: #1d4ed8; background: #172554; }
+        .radio-msg.cia { border-right-color: #a855f7; background: #3b0764; }
+        .radio-msg.fire { border-right-color: #f97316; background: #431407; }
+        .radio-msg.ambulance { border-right-color: #10b981; background: #064e3b; }
+        .radio-lock-screen { height: 140px; background: #0f131a; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 10px; gap: 5px; }
+
+        /* زر الجوال العائم */
+        .phone-toggle-btn { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #ef4444; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 26px; cursor: pointer; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); border: 2px solid white; z-index: 999; }
+        
+        /* هيكل الجوال الذكي */
+        .nitron-phone-wrapper { position: fixed; bottom: 95px; right: 25px; width: 290px; height: 530px; background: #000; border: 8px solid #2d323f; border-radius: 36px; padding: 12px; box-shadow: 0 20px 45px rgba(0,0,0,0.8); display: flex; flex-direction: column; z-index: 998; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(120%) scale(0.5); opacity: 0; pointer-events: none; }
+        .nitron-phone-wrapper.active { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        
+        .phone-screen { flex: 1; background: #111827; border-radius: 24px; padding: 10px; display: flex; flex-direction: column; overflow: hidden; font-size: 11px; position: relative; }
+        .phone-header { display: flex; justify-content: space-between; font-size: 9px; color: #9ca3af; padding-bottom: 6px; border-bottom: 1px solid #1f2937; margin-bottom: 8px; }
+        
+        /* الشاشة الرئيسية للأيقونات */
+        .phone-home-screen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 5px; justify-items: center; align-content: start; flex: 1; }
+        .app-icon { width: 75px; height: 75px; background: #1f2937; border-radius: 16px; border: 1px solid #374151; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; gap: 4px; }
+        .app-icon:hover { transform: scale(1.08); background: #374151; }
+        .app-icon span.emoji { font-size: 24px; }
+        .app-icon span.label { font-size: 10px; color: #e5e7eb; font-weight: bold; }
+
+        /* صفحات التطبيقات الداخلية */
+        .phone-app-page { display: none; flex: 1; flex-direction: column; }
+        .phone-app-page.active-page { display: flex; }
+        
+        .app-title { font-size: 12px; font-weight: bold; border-bottom: 1px solid #374151; padding-bottom: 4px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+        
+        /* زر الهوم السفلي للجوال */
+        .phone-home-button { width: 40px; height: 10px; background: #4b5563; border-radius: 5px; margin: 4px auto 0 auto; cursor: pointer; transition: 0.2s; }
+        .phone-home-button:hover { background: #9ca3af; }
+
+        .file-attach-label { display: block; text-align: center; background: #374151; padding: 4px; border-radius: 6px; cursor: pointer; color: #9ca3af; font-size: 10px; margin-bottom: 4px; border: 1px dashed #6b7280; }
+    </style>
+</head>
+<body>
+
+<div class="republic-banner">
+    <h1>🏛️ جمهورية نايترون الكبرى 🏛️</h1>
+    <a href="https://discord.gg/JqHBZsBzy" target="_blank" class="discord-btn">🌐 خادم الديسكورد الرسمي للمدينة</a>
+</div>
+
+<!-- اللوحة العملياتية الموسعة -->
+<div class="main-container">
+    <h2>⚡ مركز خدمات ومرافق الجمهورية</h2>
+    <div class="subtitle">إدارة الشقق، دفتر الحضور، سجل الموتى، والمقاهي العامة</div>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('citizensHub', this)">☕ شات القهوة</button>
+        <button class="tab-btn" onclick="switchTab('attendanceHub', this)">📝 دفتر الحضور</button>
+        <button class="tab-btn" onclick="switchTab('apartmentsHub', this)">🏢 حجز الشقق</button>
+        <button class="tab-btn" onclick="switchTab('deadHub', this)">💀 سجل الموتى</button>
+    </div>
+
+    <!-- 1. شات وقهوة المواطنين -->
+    <div id="citizensHub" class="section-content active">
+        <div class="custom-form" style="border-color: #f59e0b;">
+            <div class="grid-two">
+                <input type="text" id="citName" class="custom-input" placeholder="اسمك الكريم">
+                <select id="citOrder" class="custom-input">
+                    <option value="سوالف">💬 دردشة عامة</option>
+                    <option value="قهوة عربية ☕">☕ قهوة عربية نايترونية</option>
+                    <option value="كابوتشينو ☕">☕ كابوتشينو نايترون</option>
+                </select>
+            </div>
+            <input type="text" id="citMsg" class="custom-input" placeholder="اكتب سالفتك أو رسالتك للجميع...">
+            <button onclick="addCitizenChat()" class="btn-action" style="background: #f59e0b; color: #0f172a;">إرسال لمجلس القهوة العامة ☕</button>
+        </div>
+        <div class="file-list-title">💬 شات مجلس القهوة الحي:</div>
+        <div id="container-citizens"></div>
+    </div>
+
+    <!-- 2. دفتر الحضور -->
+    <div id="attendanceHub" class="section-content">
+        <div class="custom-form" style="border-color: #38bdf8;">
+            <input type="text" id="attName" class="custom-input" placeholder="اسم المواطن / الموظف المراد تسجيله...">
+            <select id="attRole" class="custom-input">
+                <option value="قطاع الأمن والسلامة">👮‍♂️ قطاع الأمن والسلامة</option>
+                <option value="موظف حكومي">🏛️ موظف حكومي</option>
+                <option value="مسعف (الطوارئ)">🚑 مسعف (الطوارئ)</option>
+                <option value="مواطن مسجل">👤 مواطن مسجل بالمدينة</option>
+            </select>
+            <button onclick="addAttendance()" class="btn-action" style="background: #38bdf8; color: #0f172a;">تسجيل الحضور اليومي بالدفتر 📝</button>
+        </div>
+        <div class="file-list-title">📊 قائمة المسجلين والحضور اليومي:</div>
+        <div id="container-attendance"></div>
+    </div>
+
+    <!-- 3. نظام حجز الشقق -->
+    <div id="apartmentsHub" class="section-content">
+        <div class="custom-form" style="border-color: #a855f7;">
+            <div class="grid-two">
+                <input type="text" id="aptUser" class="custom-input" placeholder="اسم المستأجر">
+                <input type="number" id="aptNum" class="custom-input" placeholder="رقم الشقة السكنية">
+            </div>
+            <button onclick="bookApartment()" class="btn-action" style="background: #a855f7; color: white;">تأكيد حجز الشقة السكنية 🏢</button>
+        </div>
+        <div class="file-list-title">🏢 سجل الشقق المحجوزة بالكامل:</div>
+        <div id="container-apartments"></div>
+    </div>
+
+    <!-- 4. سجل الموتى -->
+    <div id="deadHub" class="section-content">
+        <div class="custom-form" style="border-color: #ef4444;">
+            <div class="grid-two">
+                <input type="text" id="deadName" class="custom-input" placeholder="اسم المتوفى">
+                <input type="text" id="deadReason" class="custom-input" placeholder="سبب الوفاة">
+            </div>
+            <button onclick="addDeadRecord()" class="btn-action" style="background: #ef4444; color: white;">تسجيل حالة الوفاة فوراً 💀</button>
+        </div>
+        <div class="file-list-title">💀 سجل الوفيات:</div>
+        <div id="container-dead"></div>
+    </div>
+</div>
+
+<!-- راديو القطاعات المشفر -->
+<div class="fivem-radio-wrapper">
+    <div class="radio-hud-screen">
+        <div style="display:flex; justify-content:space-between; font-size:9px; opacity:0.8;">
+            <span>📶 SECURE_NET</span> <span id="radioLockStatus">🔒 مشفر</span>
+        </div>
+        <div style="font-size: 11px; margin-top: 4px;" id="radioFreqDisplay">اختر القطاع وأدخل الرمز السري</div>
+    </div>
+
+    <div class="radio-lock-screen" id="radioLockPanel">
+        <div style="font-size: 10px; color: #94a3b8; text-align: center;" id="lockHintText">الرجاء اختيار القطاع وإدخال الرمز</div>
+        <input type="password" id="radioPassInput" class="custom-input" placeholder="أدخل الرمز السري للموجة..." style="background:#0f131a; text-align:center;">
+        <button onclick="unlockRadio()" class="btn-action" style="background:#ef4444; color:white; padding:4px;">توصيل الموجة 📶</button>
+    </div>
+
+    <div class="radio-chat-box" id="radioChatBox" style="display:none;"></div>
+
+    <div class="radio-controls">
+        <select id="radioSectorSelect" class="custom-input" style="background:#0f131a; font-size:11px;" onchange="lockRadioOnSectorChange()">
+            <option value="police">🚓 راديو الشرطة</option>
+            <option value="cia">🕵️‍♂️ راديو الـ CIA</option>
+            <option value="fire">🧑‍🚒 راديو الدفاع المدني</option>
+            <option value="ambulance">🚑 راديو الإسعاف والطوارئ</option>
+        </select>
+        <div id="radioActiveControls" style="display:none;">
+            <input type="text" id="radioCallsign" class="custom-input" placeholder="اسم النداء (مثال: صلد)" style="margin-bottom:2px; background:#0f131a;">
+            <input type="text" id="radioQuickMsg" class="custom-input" placeholder="نص إشارة اللاسلكي..." style="margin-bottom:2px; background:#0f131a; font-size:11px;" onkeypress="if(event.key === 'Enter') sendRadioMessage()">
+        </div>
+    </div>
+</div>
+
+<!-- 📱 زر الجوال العائم -->
+<div class="phone-toggle-btn" onclick="togglePhone()">📱</div>
+
+<!-- جوال نايترون الذكي بنظام التطبيقات المحدث -->
+<div class="nitron-phone-wrapper" id="nitronPhone">
+    <div class="phone-screen">
+        <!-- شريط الحالة العلوي -->
+        <div class="phone-header">
+            <span>02:44 📱</span>
+            <span>نايترون OS</span>
+        </div>
+        
+        <!-- 1. الشاشة الرئيسية (أيقونات التطبيقات) -->
+        <div id="phoneHomeScreen" class="phone-home-screen">
+            <div class="app-icon" onclick="openApp('appSim')">
+                <span class="emoji">💳</span>
+                <span class="label">الشريحة</span>
+            </div>
+            <div class="app-icon" onclick="openApp('appContacts')">
+                <span class="emoji">📞</span>
+                <span class="label">الدليل</span>
+            </div>
+            <div class="app-icon" onclick="openApp('appSms')">
+                <span class="emoji">📩</span>
+                <span class="label">الرسائل والملفات</span>
+            </div>
+            <div class="app-icon" onclick="openApp('appBank')">
+                <span class="emoji">💸</span>
+                <span class="label">البنك والتحويل</span>
+            </div>
+        </div>
+
+        <!-- 2. تطبيق إعدادات الشريحة -->
+        <div id="appSim" class="phone-app-page">
+            <div class="app-title">💳 إعدادات الشريحة ورقم الهاتف</div>
+            <input type="text" id="phoneOwner" class="custom-input" placeholder="اكتب اسمك لتوليد رقم..." oninput="generatePhoneNumber()">
+            <div style="font-size: 11px; margin-top:10px; text-align:center;">
+                رقمك الخلوي الحالي:<br><br>
+                <span id="myNumberDisplay" style="background:#f59e0b; color:black; font-weight:bold; padding:4px 10px; border-radius:6px; font-size:13px;">لا يوجد</span>
+            </div>
+        </div>
+
+        <!-- 3. تطبيق دليل الهاتف -->
+        <div id="appContacts" class="phone-app-page">
+            <div class="app-title">📞 دليل أرقام الطوارئ والخدمات</div>
+            <div style="font-size: 11px; line-height: 1.6; background:#1f2937; padding:10px; border-radius:8px; color:#cbd5e1;">
+                🚨 العمليات المركزية الموحدة: <b style="color:#ef4444;">911</b><br>
+                🚓 موجة عمليات الشرطة: <b style="color:#38bdf8;">[مشفر وآمن]</b><br>
+                🕵️‍♂️ موجة الاستخبارات الـ CIA: <b style="color:#a855f7;">[تشفير عالي]</b>
+            </div>
+        </div>
+
+        <!-- 4. تطبيق الرسائل والملفات (محدث) -->
+        <div id="appSms" class="phone-app-page">
+            <div class="app-title">📩 الرسائل وإرفاق الملفات</div>
+            <input type="text" id="phoneTarget" class="custom-input" placeholder="رقم هاتف المستلم...">
+            <input type="text" id="phoneMsgText" class="custom-input" placeholder="اكتب نص الرسالة هنا...">
+            
+            <!-- إرفاق ملفات/صور -->
+            <label class="file-attach-label">
+                📎 إرفاق ملف / صورة للرسالة
+                <input type="file" id="phoneFileAttach" style="display:none;" onchange="updateFileNameDisplay(this)">
+            </label>
+            <div id="attachedFileName" style="font-size:9px; color:#38bdf8; text-align:center; margin-bottom:4px;"></div>
+
+            <button onclick="sendPhoneSMS()" class="btn-action" style="background:#10b981; color:white;">إرسال الرسالة والملف 📩</button>
+            <div style="font-size: 10px; margin-top:6px; color:#9ca3af;">صندوق الوارد والمرسل:</div>
+            <div id="phoneSMSContainer" style="flex: 1; overflow-y: auto; background: #1f2937; padding: 6px; border-radius: 8px; font-size: 10px; margin-top: 3px;"></div>
+        </div>
+
+        <!-- 5. تطبيق بنك نايترون وتحويل الأموال (جديد بالكامل) -->
+        <div id="appBank" class="phone-app-page">
+            <div class="app-title">💸 بنك نايترون وتحويل الأموال</div>
+            <div style="background:#1f2937; padding:10px; border-radius:10px; text-align:center; margin-bottom:8px;">
+                <span style="color:#9ca3af; font-size:10px;">الرصيد الحرفي المتاح بالحساب</span><br>
+                <span style="color:#22c55e; font-weight:bold; font-size:20px;" id="bankBalanceDisplay">$150,000</span>
+            </div>
+
+            <div style="background:#1f2937; padding:8px; border-radius:8px; border:1px solid #374151;">
+                <div style="font-size:10px; font-weight:bold; color:#38bdf8; margin-bottom:4px;">🔄 تحويل أموال سريع:</div>
+                <input type="text" id="transferTarget" class="custom-input" placeholder="رقم هاتف المستلم (مثال: 055123)">
+                <input type="number" id="transferAmount" class="custom-input" placeholder="المبلغ المراد تحويله ($)">
+                <button onclick="transferMoney()" class="btn-action" style="background:#38bdf8; color:#0f172a; padding:5px;">تأكيد التحويل البنكي 💸</button>
+            </div>
+            
+            <div style="font-size: 9px; margin-top:6px; color:#9ca3af;">سجل التحويلات البنكية الأخيرة:</div>
+            <div id="bankHistory" style="flex: 1; overflow-y: auto; background: #1f2937; padding: 4px; border-radius: 6px; font-size: 9px; margin-top: 2px;"></div>
+        </div>
+
+    </div>
+    <!-- زر الهوم السفلي للعودة للقائمة الرئيسية -->
+    <div class="phone-home-button" onclick="goHome()" title="الشاشة الرئيسية"></div>
+</div>
+
+<script>
+    const radioKeys = { police: "dwo7b", cia: "albha xx11", fire: "fd99", ambulance: "ems11" };
+    let isUnlocked = false;
+    let myBalance = 150000;
+
+    // التنقل بين تطبيقات الجوال
+    function openApp(appId) {
+        document.getElementById('phoneHomeScreen').style.display = 'none';
+        document.querySelectorAll('.phone-app-page').forEach(page => page.classList.remove('active-page'));
+        document.getElementById(appId).classList.add('active-page');
+        playRadioBeep(true);
+    }
+
+    function goHome() {
+        document.querySelectorAll('.phone-app-page').forEach(page => page.classList.remove('active-page'));
+        document.getElementById('phoneHomeScreen').style.display = 'grid';
+        playRadioBeep(false);
+    }
+
+    function togglePhone() {
+        document.getElementById('nitronPhone').classList.toggle('active');
+        playRadioBeep(true);
+    }
+
+    function generatePhoneNumber() {
+        const name = document.getElementById('phoneOwner').value.trim();
+        const display = document.getElementById('myNumberDisplay');
+        if(!name) { display.innerText = "لا يوجد"; return; }
+        let hash = 0;
+        for (let i = 0; i < name.length; i++) { hash = name.charCodeAt(i) + ((hash << 5) - hash); }
+        display.innerText = "055" + (Math.abs(hash % 900000) + 100000);
+    }
+
+    function updateFileNameDisplay(input) {
+        const display = document.getElementById('attachedFileName');
+        if (input.files && input.files[0]) {
+            display.innerText = "📁 تم إرفاق: " + input.files[0].name;
+        } else {
+            display.innerText = "";
+        }
+    }
+
+    function sendPhoneSMS() {
+        const owner = document.getElementById('phoneOwner').value.trim() || "مواطن";
+        const target = document.getElementById('phoneTarget').value.trim();
+        const msg = document.getElementById('phoneMsgText').value.trim();
+        const fileInput = document.getElementById('phoneFileAttach');
+        
+        if(!target || (!msg && !fileInput.files[0])) return alert("أدخل رقم المستلم والرسالة أو الملف!");
+
+        let fileText = fileInput.files[0] ? `<br><span style="color:#38bdf8;">📁 [مرفق ملف: ${fileInput.files[0].name}]</span>` : '';
+
+        const container = document.getElementById('phoneSMSContainer');
+        container.innerHTML += `<div style='border-bottom:1px solid #374151; padding:4px 0; color:#cbd5e1;'><b>من ${owner}:</b> ${msg} ${fileText} ➡️ (${target})</div>`;
+        
+        document.getElementById('phoneMsgText').value = '';
+        fileInput.value = '';
+        document.getElementById('attachedFileName').innerText = '';
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // نظام التحويل البنكي
+    function transferMoney() {
+        const target = document.getElementById('transferTarget').value.trim();
+        const amount = parseInt(document.getElementById('transferAmount').value);
+
+        if(!target || isNaN(amount) || amount <= 0) {
+            return alert("⚠️ يرجى إدخال رقم هاتف المستلم ومبلغ تحويل صحيح!");
+        }
+
+        if(amount > myBalance) {
+            return alert("⚠️ رصيدك البنكي الحالي لا يكفي لإتمام العملية!");
+        }
+
+        myBalance -= amount;
+        document.getElementById('bankBalanceDisplay').innerText = "$" + myBalance.toLocaleString();
+
+        const history = document.getElementById('bankHistory');
+        history.innerHTML += `<div style="border-bottom:1px solid #374151; padding:2px 0; color:#ef4444;">🔻 تم تحويل <b>$${amount.toLocaleString()}</b> إلى (${target})</div>`;
+        
+        document.getElementById('transferTarget').value = '';
+        document.getElementById('transferAmount').value = '';
+        alert("✅ تم تحويل المبلغ بنجاح إلى الرقم: " + target);
+    }
+
+    // إدارة الراديو
+    function lockRadioOnSectorChange() {
+        isUnlocked = false;
+        const sector = document.getElementById('radioSectorSelect').value;
+        const display = document.getElementById('radioFreqDisplay');
+        
+        display.innerText = "الموجة مشفرة ومحجوبة 🔒";
+        document.getElementById('radioLockStatus').innerText = "🔒 مشفر";
+        document.getElementById('radioLockPanel').style.display = "flex";
+        document.getElementById('radioChatBox').style.display = "none";
+        document.getElementById('radioActiveControls').style.display = "none";
+        document.getElementById('radioPassInput').value = "";
+    }
+
+    function unlockRadio() {
+        const sector = document.getElementById('radioSectorSelect').value;
+        const passInput = document.getElementById('radioPassInput').value.trim();
+        const display = document.getElementById('radioFreqDisplay');
+
+        if(passInput === radioKeys[sector]) {
+            isUnlocked = true;
+            document.getElementById('radioLockStatus').innerText = "🔓 متصل آمن";
+            document.getElementById('radioLockPanel').style.display = "none";
+            document.getElementById('radioChatBox').style.display = "flex";
+            document.getElementById('radioActiveControls').style.display = "block";
+            
+            if(sector === 'police') display.innerText = "🚓 قطاع الشرطة النشط";
+            if(sector === 'cia') display.innerText = "🕵️‍♂️ قطاع الـ CIA النشط";
+            if(sector === 'fire') display.innerText = "🧑‍🚒 الدفاع المدني النشط";
+            if(sector === 'ambulance') display.innerText = "🚑 الطوارئ الطبية النشط";
+
+            displayRadioChat();
+        } else {
+            alert("⚠️ رمز التشفير السري خاطئ!");
+        }
+    }
+
+    function sendRadioMessage() {
+        if(!isUnlocked) return;
+        const sector = document.getElementById('radioSectorSelect').value;
+        const callsign = document.getElementById('radioCallsign').value.trim() || "وحدة مجهولة";
+        const msgText = document.getElementById('radioQuickMsg').value.trim();
+        if(!msgText) return;
+
+        let radioChats = JSON.parse(localStorage.getItem('nt_mega_radio')) || [];
+        radioChats.push({ id: Date.now(), sector: sector, sender: callsign, text: msgText });
+        localStorage.setItem('nt_mega_radio', JSON.stringify(radioChats));
+        document.getElementById('radioQuickMsg').value = '';
+        displayRadioChat();
+    }
+
+    function displayRadioChat() {
+        const box = document.getElementById('radioChatBox');
+        const sector = document.getElementById('radioSectorSelect').value;
+        const chats = JSON.parse(localStorage.getItem('nt_mega_radio')) || [];
+        const filtered = chats.filter(c => c.sector === sector);
+
+        box.innerHTML = '';
+        if(filtered.length === 0) {
+            box.innerHTML = `<div style="color:#475569; font-size:10px; text-align:center; margin-top:50px;">الموجة آمنة...</div>`;
+            return;
+        }
+        filtered.forEach(msg => {
+            box.innerHTML += `<div class="radio-msg ${sector}"><b>${msg.sender}:</b> ${msg.text}</div>`;
+        });
+        box.scrollTop = box.scrollHeight;
+    }
+
+    // إدارة مرافق اللوحة الرئيسية
+    function addCitizenChat() {
+        const name = document.getElementById('citName').value.trim() || "مواطن";
+        const order = document.getElementById('citOrder').value;
+        const msg = document.getElementById('citMsg').value.trim();
+        if(!msg && order === "سوالف") return;
+        let text = order === "سوالف" ? `💬 [${name}]: ${msg}` : `☕ [${name}]: طلب [${order}] | ${msg || ''}`;
+        saveItem('nt_v3_citizens', text);
+        document.getElementById('citMsg').value = '';
+        renderList('nt_v3_citizens', 'container-citizens');
+    }
+
+    function addAttendance() {
+        const name = document.getElementById('attName').value.trim();
+        const role = document.getElementById('attRole').value;
+        if(!name) return alert("اكتب الاسم!");
+        saveItem('nt_v3_attend', `📝 الاسم: ${name} | التصنيف: ${role}`);
+        document.getElementById('attName').value = '';
+        renderList('nt_v3_attend', 'container-attendance');
+    }
+
+    function bookApartment() {
+        const user = document.getElementById('aptUser').value.trim();
+        const num = document.getElementById('aptNum').value;
+        if(!user || !num) return alert("أدخل البيانات!");
+        saveItem('nt_v3_apts', `🏢 المستأجر: ${user} | شقة: [ ${num} ] 🟢 محجوزة`);
+        document.getElementById('aptUser').value = ''; document.getElementById('aptNum').value = '';
+        renderList('nt_v3_apts', 'container-apartments');
+    }
+
+    function addDeadRecord() {
+        const name = document.getElementById('deadName').value.trim();
+        const reason = document.getElementById('deadReason').value.trim();
+        if(!name || !reason) return alert("أدخل البيانات!");
+        saveItem('nt_v3_dead', `💀 متوفى: ${name} | الأسباب: ${reason}`);
+        document.getElementById('deadName').value = ''; document.getElementById('deadReason').value = '';
+        renderList('nt_v3_dead', 'container-dead');
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+    function saveItem(key, text) {
+        let list = JSON.parse(localStorage.getItem(key)) || [];
+        list.push({ id: Date.now(), text: text });
+        localStorage.setItem(key, JSON.stringify(list));
+    }
+    function deleteItem(key, id, containerId) {
+        let list = JSON.parse(localStorage.getItem(key)) || [];
+        list = list.filter(i => i.id !== id);
+        localStorage.setItem(key, JSON.stringify(list));
+        renderList(key, containerId);
+    }
+    function renderList(key, containerId) {
+        const box = document.getElementById(containerId);
+        const list = JSON.parse(localStorage.getItem(key)) || [];
+        if(list.length === 0) { box.innerHTML = '<p style="color:#64748b; font-size:11px; text-align:center;">لا توجد سجلات.</p>'; return; }
+        box.innerHTML = '';
+        list.forEach(item => {
+            box.innerHTML += `<div class="item-card"><span>${item.text}</span><button class="btn-delete" onclick="deleteItem('${key}', ${item.id}, '${containerId}')">حذف</button></div>`;
+        });
+    }
+    function playRadioBeep(isOpen) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.value = isOpen ? 740 : 170; gain.gain.value = 0.02;
+            osc.start(); osc.stop(ctx.currentTime + 0.05);
+        } catch(e){}
+    }
+    window.onload = function() {
+        renderList('nt_v3_citizens', 'container-citizens');
+        renderList('nt_v3_attend', 'container-attendance');
+        renderList('nt_v3_apts', 'container-apartments');
+        renderList('nt_v3_dead', 'container-dead');
+        lockRadioOnSectorChange();
+    };
+</script>
+</body>
+</html>
+
